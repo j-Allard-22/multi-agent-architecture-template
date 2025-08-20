@@ -1,0 +1,104 @@
+# ============================================================================
+# APPLICATION SETTINGS CONFIGURATION
+# ============================================================================
+
+app:
+  name: "Multi-Agent Architecture Template"
+  version: "1.0.0"
+  description: "Generic template for building multi-agent systems"
+  
+# Agent System Configuration
+agents:
+  default_model: "gpt-4"
+  timeout: 30
+  max_retries: 3
+  conversation_limit: 10
+  
+  # Define your agent types here
+  types:
+    primary:
+      name: "PrimaryAgent"
+      description: "Main coordination agent"
+      model: "gpt-4"
+    
+    secondary:
+      name: "SecondaryAgent" 
+      description: "Specialized task agent"
+      model: "gpt-4"
+    
+    support:
+      name: "SupportAgent"
+      description: "User support agent"
+      model: "gpt-3.5-turbo"
+
+# Database Configuration
+database:
+  type: "sqlite"
+  file: "data.db"
+  tables:
+    - name: "interactions"
+      fields:
+        - "id INTEGER PRIMARY KEY AUTOINCREMENT"
+        - "timestamp TEXT NOT NULL"
+        - "agent_type TEXT NOT NULL"
+        - "user_input TEXT"
+        - "agent_response TEXT"
+        - "metadata TEXT"
+    
+    - name: "users"
+      fields:
+        - "id INTEGER PRIMARY KEY AUTOINCREMENT"
+        - "name TEXT NOT NULL"
+        - "email TEXT"
+        - "created_at TEXT NOT NULL"
+        - "last_activity TEXT"
+
+# Email Configuration
+email:
+  enabled: true
+  smtp:
+    server: "smtp.gmail.com"
+    port: 587
+    use_tls: true
+  
+  templates:
+    notification:
+      subject: "New Interaction: {agent_type}"
+      template: "templates/notification_email.html"
+    
+    welcome:
+      subject: "Welcome to {app_name}"
+      template: "templates/welcome_email.html"
+
+# UI Configuration
+ui:
+  title: "Multi-Agent System"
+  sidebar_width: 300
+  chat_height: 600
+  
+  components:
+    - name: "chat"
+      enabled: true
+    - name: "sidebar"
+      enabled: true
+    - name: "logs"
+      enabled: true
+    - name: "analytics"
+      enabled: false
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file: "app.log"
+  max_size: "10MB"
+  backup_count: 5
+  
+  formatters:
+    console: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    file: "%(asctime)s - %(name)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s"
+
+# Cache Configuration
+cache:
+  enabled: true
+  ttl: 300
+  max_size: 1000
